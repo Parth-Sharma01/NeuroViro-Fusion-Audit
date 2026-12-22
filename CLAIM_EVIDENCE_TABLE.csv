@@ -1,0 +1,8 @@
+Claim,Source_Result,Verification_Status,Permitted_Wording
+"1,070 unique AD/PD/ALS genes from Open Targets",DATA_PROVENANCE.csv (ot_neurodegen_all.csv),Verified,"1,070 unique protein-coding genes across AD, PD, and ALS"
+"1,218 human-virus PPIs across 1,015 human genes; 98 ND overlap (118 PPIs)",DATA_PROVENANCE.csv (virus_host_ppis_expanded.csv),Verified,"1,218 recorded IntAct PPIs across 1,015 human genes; 98 ND genes (118 PPIs)"
+"v1 text claim of 1,073 human genes",virus_host_ppis_expanded.csv,Refuted (Error in v1),"Removed; exact count is 1,015 unique human genes"
+"Viral-targeted genes have higher network centrality after FDR",centrality_with_effect_sizes.csv (BH_FDR=0.084 to 0.318),Not Supported at FDR<0.05,"Nominal enrichment for PageRank (p=0.011, FDR=0.084) and degree (p=0.050, FDR=0.126); none pass FDR<0.05"
+"Betweenness enrichment exceeds degree-matched expectation",degree_matched_null_1000.csv (5-bin p=0.227; 10-bin p=0.172),Refuted by 1000x Null,"Observed betweenness does not exceed degree-matched null (p=0.227)"
+"NeuroViro_Fusion_2 outperforms RandomForest_Full",rigorous_5x5_benchmark.csv & paired_model_comparisons.csv (p=0.581),Refuted,"RandomForest_Full (0.663/0.174) and NeuroViro_Fusion_2 (0.652/0.173) perform comparably (p=0.581)"
+"GSK3B, RIPK1, GRN cause tauopathy/necroptosis/lysosomal disease",IntAct + Open Targets,Unverified Hypothesis,"Database interaction recorded in IntAct; causal role in neurodegeneration is unverified hypothesis"

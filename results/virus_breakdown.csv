@@ -1,0 +1,5 @@
+Virus,Total_IntAct_PPIs,Unique_Human_Proteins,Intersecting_ND_PPIs,Intersecting_ND_Genes
+SARS-CoV-2,1014,911,107,92
+HSV-1,190,171,8,7
+EBV,13,11,2,1
+Zika,1,1,1,1

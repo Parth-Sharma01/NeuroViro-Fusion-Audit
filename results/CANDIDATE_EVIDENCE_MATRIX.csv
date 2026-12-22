@@ -1,0 +1,10 @@
+Gene,In_IntAct,IntAct_Records,OpenTargets_Scores,STRING_Degree,PageRank,OOF_RF_Score,OOF_RF_Rank,OOF_NeuroViro2_Score
+GSK3B,1,SARS-CoV-2:N,Alzheimers=0.554; Parkinsons=0.544; ALS=0.192,12,0.00298,0.076,463,0.115
+RIPK1,1,SARS-CoV-2:REP,Alzheimers=0.442; Parkinsons=0.440; ALS=0.088,8,0.00237,0.06,662,0.117
+GRN,1,EBV:Q69114; EBV:BN-LF2B,Alzheimers=0.637; Parkinsons=0.365; ALS=0.474,1,0.00042,0.078,452,0.12
+NDUFB9,1,SARS-CoV-2:P0DTD3,Alzheimers=0.473; Parkinsons=0.546,25,0.00156,0.063,621,0.06
+APP,1,SARS-CoV-2:S,Alzheimers=0.874; ALS=0.124,18,0.00439,0.096,296,0.115
+CDK1,1,SARS-CoV-2:S,Alzheimers=0.526; Parkinsons=0.523,15,0.00308,0.074,490,0.097
+LRRK2,0,None (Unlabeled),Alzheimers=0.369; Parkinsons=0.879,10,0.00322,0.633,9,0.663
+FUS,0,None (Unlabeled),ALS=0.843,7,0.00281,0.581,13,0.59
+COPG1,0,None (Unlabeled),Alzheimers=0.465; Parkinsons=0.462,5,0.00164,0.82,1,0.771

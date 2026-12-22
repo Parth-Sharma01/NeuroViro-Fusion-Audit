@@ -1,0 +1,6 @@
+Artifact,Source,Scope,Records,Unique_ND_Genes
+ot_neurodegen_all.csv,Open Targets Platform GraphQL v4,"AD (MONDO_0004975), PD (MONDO_0005180), ALS (MONDO_0004976)",1497,1070
+virus_host_ppis_intact.csv (v1),EBI IntAct PSICQUIC,"SARS-CoV-2, EBV, Zika",1028,93
+virus_host_ppis_expanded.csv (v2),EBI IntAct PSICQUIC (incl. HSV-1 strains),"SARS-CoV-2 (1014), HSV-1 (190), EBV (13), Zika (1)",1218,98
+string_nd_network.csv,STRING API v12 (score >= 0.700),"Human PPIs among 1,070 ND genes",1593,700
+uniprot_sequences.csv,"UniProtKB REST (reviewed:true, taxid:9606)","Matched to 1,070 ND genes",1094,1066

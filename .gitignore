@@ -1,0 +1,4 @@
+skills/
+__pycache__/
+*.pyc
+*.docx
