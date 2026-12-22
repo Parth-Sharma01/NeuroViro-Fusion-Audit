@@ -1,8 +1,10 @@
 # Benchmarking Network Topology, Degree-Matched Null Models, and Sequence-Based Machine Learning for Predicting Recorded Viral Interactions Among Neurodegeneration-Associated Human Proteins
 
-**Parth Sharma1, Vandana1**
+**Parth Sharma1, Vandana Guleria1***
 
 1School of Bioengineering and Food Technology, Shoolini University, Solan, Himachal Pradesh, India
+
+*Corresponding author: Vandana Guleria (Shoolini University, Solan, Himachal Pradesh, India; e-mail and ORCID submitted via portal)
 
 ---
 
@@ -18,13 +20,13 @@ Keywords: Neurodegeneration; host-pathogen interaction; degree-matched null mode
 
 ### 1.1 Viral Hypotheses Across Neurodegenerative Disorders
 
-Epidemiological, neuropathological, and molecular studies have examined whether neurotropic and systemic viral infections contribute to the onset or progression of Alzheimer's disease (AD), Parkinson's disease (PD), and amyotrophic lateral sclerosis (ALS) [1-6]. Although these three disorders affect distinct neuronal populations and clinical circuits, they converge on shared cellular vulnerabilities, including protein misfolding and aggregation, chronic microglial and astrocytic activation, mitochondrial bioenergetic failure, endolysosomal dysfunction, and blood-brain barrier breakdown [3, 4, 7, 8, 13]. Viruses that access or signal across the central nervous system, such as severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), herpes simplex virus 1 (HSV-1), Epstein-Barr virus (EBV), and Zika virus, have been investigated for potential intersections with these degenerative pathways [5, 7, 9-14, 24-27].
+Epidemiological, neuropathological, and molecular studies have examined whether neurotropic and systemic viral infections contribute to the onset or progression of Alzheimer's disease (AD), Parkinson's disease (PD), and amyotrophic lateral sclerosis (ALS) (Katsoulaki et al., 2025; Ghanem, 2018; Zempel & Mandelkow, 2015; Walter & van Echten-Deckert, 2013; Lin et al., 1996; Wang & Tian, 2012). Although these three disorders affect distinct neuronal populations and clinical circuits, they converge on shared cellular vulnerabilities, including protein misfolding and aggregation, chronic microglial and astrocytic activation, mitochondrial bioenergetic failure, endolysosomal dysfunction, and blood-brain barrier breakdown (Zempel & Mandelkow, 2015; Walter & van Echten-Deckert, 2013; Bartsch et al., 2023; Ramanan & Day, 2023; Boyd et al., 2022). Viruses that access or signal across the central nervous system, such as severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), herpes simplex virus 1 (HSV-1), Epstein-Barr virus (EBV), and Zika virus, have been investigated for potential intersections with these degenerative pathways (Lin et al., 1996; Bartsch et al., 2023; Banks, 2023; Yang et al., 2026; De Vlieger et al., 2026; Su et al., 2026; Boyd et al., 2022; Proust et al., 2023; Douaud et al., 2022; Readhead et al., 2018; Bjornevik et al., 2022; Tang et al., 2016).
 
-Experimental evidence across these pathogens remains uneven. For HSV-1, decades of targeted laboratory work have examined links to amyloid processing, tau hyperphosphorylation, and multiscale network disruption [5, 6, 25]. Longitudinal and neural progenitor studies have likewise examined EBV [26] and Zika virus [27] in neurological contexts. During the COVID-19 pandemic, high-throughput affinity-purification mass spectrometry (AP-MS) screens [23], neuroimaging cohorts [24], and brain endothelial studies [9-12, 14] rapidly expanded curated SARS-CoV-2 host interactomes and explored Toll-like receptor 2 (TLR2) neuroinflammation. Because systematic experimental screening of every host-virus protein pair across human neurons, microglia, and astrocytes is resource-intensive, computational network-medicine pipelines have become a common strategy for prioritizing candidate host proteins that bridge viral infection and neurodegenerative genetics [15-18, 20, 21, 28].
+Experimental evidence across these pathogens remains uneven. For HSV-1, decades of targeted laboratory work have examined links to amyloid processing, tau hyperphosphorylation, and multiscale network disruption (Lin et al., 1996; Wang & Tian, 2012; Readhead et al., 2018). Longitudinal and neural progenitor studies have likewise examined EBV (Bjornevik et al., 2022) and Zika virus (Tang et al., 2016) in neurological contexts. During the COVID-19 pandemic, high-throughput affinity-purification mass spectrometry (AP-MS) screens (Gordon et al., 2020), neuroimaging cohorts (Douaud et al., 2022), and brain endothelial studies (Banks, 2023; Yang et al., 2026; De Vlieger et al., 2026; Su et al., 2026; Proust et al., 2023) rapidly expanded curated SARS-CoV-2 host interactomes and explored Toll-like receptor 2 (TLR2) neuroinflammation. Because systematic experimental screening of every host-virus protein pair across human neurons, microglia, and astrocytes is resource-intensive, computational network-medicine pipelines have become a common strategy for prioritizing candidate host proteins that bridge viral infection and neurodegenerative genetics (Frew et al., 2020; van Swieten & Heutink, 2008; Takahashi & Strittmatter, 2025; Zhou et al., 2017; Sadegh et al., 2020; Habibi et al., 2021; Barabasi et al., 2011).
 
 ### 1.2 Network-Medicine Pipelines and Prior Art
 
-Standard network-medicine workflows intersect disease-associated host gene sets with curated human-virus protein-protein interaction (PPI) databases, embed those genes inside a human interactome, and apply graph diffusion or supervised machine learning to rank additional candidates [15-18, 20-22, 28, 45-49]. Sadegh et al. [20] developed the CoVex platform to integrate SARS-CoV-2 host interactions with human PPIs and drug-target records for host-directed repurposing. Habibi et al. [21] evaluated topological hub properties within SARS-CoV-2 host subnetworks to nominate candidate therapeutic targets. Earlier, Kohler et al. [22] demonstrated that Random Walk with Restart (RWR) across human PPI networks captures global topological proximity more effectively than local neighbor counting when prioritizing disease genes.
+Standard network-medicine workflows intersect disease-associated host gene sets with curated human-virus protein-protein interaction (PPI) databases, embed those genes inside a human interactome, and apply graph diffusion or supervised machine learning to rank additional candidates (Frew et al., 2020; van Swieten & Heutink, 2008; Takahashi & Strittmatter, 2025; Zhou et al., 2017; Sadegh et al., 2020; Habibi et al., 2021; Kohler et al., 2008; Barabasi et al., 2011; Peng et al., 2014; Lu et al., 2017; Lee & Nam, 2018; George et al., 2019; Kaushal & Singh, 2020). Sadegh et al. (2020) developed the CoVex platform to integrate SARS-CoV-2 host interactions with human PPIs and drug-target records for host-directed repurposing. Habibi et al. (2021) evaluated topological hub properties within SARS-CoV-2 host subnetworks to nominate candidate therapeutic targets. Earlier, Kohler et al. (2008) demonstrated that Random Walk with Restart (RWR) across human PPI networks captures global topological proximity more effectively than local neighbor counting when prioritizing disease genes.
 
 While these pipelines generate useful exploratory hypotheses, applying network intersection and RWR-based machine learning to multi-disease neurodegeneration cohorts introduces methodological pitfalls that can distort biological interpretation if left unaudited.
 
@@ -34,9 +36,9 @@ Our audit of host-virus neurodegeneration pipelines identified three recurring h
 
 First, curated human interactomes exhibit pronounced degree and ascertainment bias. Well-studied human proteins accumulate more interaction edges in composite databases such as STRING, and those same proteins are disproportionately represented in viral pull-down screens. Comparing network centralities between viral-targeted disease genes and remaining disease genes without degree-matched null sampling can mistake literature popularity for virus-specific bottleneck targeting. Testing multiple centrality metrics simultaneously without Benjamini-Hochberg false discovery rate (FDR) correction further inflates type I error.
 
-Second, unrecorded host-virus pairs in databases such as EBI IntAct [30] reflect incomplete experimental testing rather than confirmed biological non-interaction. Treating unlabeled neurodegeneration genes as confirmed negatives introduces positive-unlabeled (PU) label noise [34], distorts binary classification metrics at fixed probability cutoffs [37], and obscures the distinction between curated database records and model-generated hypotheses. In addition, pandemic-era SARS-CoV-2 screens [23] can dominate pooled multi-virus tables, masking severe data sparsity for HSV-1, EBV, and Zika virus.
+Second, unrecorded host-virus pairs in databases such as EBI IntAct (Orchard et al., 2014) reflect incomplete experimental testing rather than confirmed biological non-interaction. Treating unlabeled neurodegeneration genes as confirmed negatives introduces positive-unlabeled (PU) label noise (Elkan & Noto, 2008), distorts binary classification metrics at fixed probability cutoffs (Saito & Rehmsmeier, 2015), and obscures the distinction between curated database records and model-generated hypotheses. In addition, pandemic-era SARS-CoV-2 screens (Gordon et al., 2020) can dominate pooled multi-virus tables, masking severe data sparsity for HSV-1, EBV, and Zika virus.
 
-Third, computing RWR diffusion across the entire graph prior to cross-validation leaks held-out positive labels into training predictors. When test-fold positive genes act as diffusion seeds before splitting, their network neighbors receive artificially elevated proximity scores, inflating apparent cross-validated ROC-AUC and PR-AUC. Similarly, evaluating sequence-based classifiers under random gene splits without clustering paralogs risks leaking homologous sequence patterns across folds [38].
+Third, computing RWR diffusion across the entire graph prior to cross-validation leaks held-out positive labels into training predictors. When test-fold positive genes act as diffusion seeds before splitting, their network neighbors receive artificially elevated proximity scores, inflating apparent cross-validated ROC-AUC and PR-AUC. Similarly, evaluating sequence-based classifiers under random gene splits without clustering paralogs risks leaking homologous sequence patterns across folds (Park & Marcotte, 2012).
 
 ### 1.4 Study Objectives and Explicit Hypotheses
 
@@ -48,7 +50,7 @@ Rather than claiming algorithmic superiority or causal viral hijacking, this stu
 4. Homology Robustness Hypothesis: Sequence-driven predictive performance persists when paralogous proteins are grouped together using 3-mer sequence-similarity-clustered cross-validation.
 
 ![Audited Host-Virus Neurodegeneration Evidence Framework](figures/fig1_evidence_framework.png)
-*Figure 1. Audited study workflow separating provenance-verified inputs (left), degree-matched and cross-validated statistical controls (center), and unverified cellular hypotheses for prioritized candidates (right).*
+**Fig. 1** Audited study workflow separating provenance-verified inputs (left), degree-matched and cross-validated statistical controls (center), and unverified cellular hypotheses for prioritized candidates (right)
 
 ---
 
@@ -56,9 +58,9 @@ Rather than claiming algorithmic superiority or causal viral hijacking, this stu
 
 ### 2.1 Data Acquisition, Version Reconciliation, and Provenance
 
-Disease-gene associations were retrieved from the Open Targets Platform GraphQL API v4 [19, 29] for AD (`MONDO_0004975`), PD (`MONDO_0005180`), and ALS (`MONDO_0004976`). For each disorder, the top 500 ranked targets were queried and filtered to reviewed human protein-coding genes, yielding 499 genes per disorder (1,497 total disease-gene rows) and 1,070 unique human genes after deduplication (Table 1). For each unique gene, we retained `n_diseases` (1, 2, or 3) as the count of disorders in which the gene appeared and `overall_score` as the maximum Open Targets association score across AD, PD, and ALS.
+Disease-gene associations were retrieved from the Open Targets Platform GraphQL API v4 (Kafkas et al., 2017; Ochoa et al., 2023) for AD (`MONDO_0004975`), PD (`MONDO_0005180`), and ALS (`MONDO_0004976`). For each disorder, the top 500 ranked targets were queried and filtered to reviewed human protein-coding genes, yielding 499 genes per disorder (1,497 total disease-gene rows) and 1,070 unique human genes after deduplication (Table 1). For each unique gene, we retained `n_diseases` (1, 2, or 3) as the count of disorders in which the gene appeared and `overall_score` as the maximum Open Targets association score across AD, PD, and ALS.
 
-During our provenance audit, we resolved numerical discrepancies between earlier drafts (93 vs. 98 intersecting genes; 1,028 vs. 1,218 PPIs; and an earlier misstatement of 1,073 viral-targeted human proteins). Recomputing all counts directly from source CSV artifacts showed that Version 1 (`virus_host_ppis_intact.csv`) contained 1,028 EBI IntAct PSICQUIC [30] records covering SARS-CoV-2, EBV, and Zika virus, intersecting 93 of the 1,070 neurodegeneration genes (110 intersecting PPIs). Version 2 (`virus_host_ppis_expanded.csv`) added strain-level PSICQUIC queries for HSV-1 (`taxid:10298`, `10299`, and `10306`) alongside SARS-CoV-2 (`taxid:2697049`), EBV (`taxid:10376`), and Zika virus (`taxid:64320`), yielding 1,218 unique human-virus PPIs across 1,015 unique human proteins. Intersecting this expanded 1,218-PPI dataset with the 1,070-gene Open Targets universe identified 98 positive neurodegeneration genes supported by 118 intersecting PPIs (9.16% positive prevalence) and 972 unlabeled genes.
+During our provenance audit, we resolved numerical discrepancies between earlier drafts (93 vs. 98 intersecting genes; 1,028 vs. 1,218 PPIs; and an earlier misstatement of 1,073 viral-targeted human proteins). Recomputing all counts directly from source CSV artifacts showed that Version 1 (`virus_host_ppis_intact.csv`) contained 1,028 EBI IntAct PSICQUIC (Orchard et al., 2014) records covering SARS-CoV-2, EBV, and Zika virus, intersecting 93 of the 1,070 neurodegeneration genes (110 intersecting PPIs). Version 2 (`virus_host_ppis_expanded.csv`) added strain-level PSICQUIC queries for HSV-1 (`taxid:10298`, `10299`, and `10306`) alongside SARS-CoV-2 (`taxid:2697049`), EBV (`taxid:10376`), and Zika virus (`taxid:64320`), yielding 1,218 unique human-virus PPIs across 1,015 unique human proteins. Intersecting this expanded 1,218-PPI dataset with the 1,070-gene Open Targets universe identified 98 positive neurodegeneration genes supported by 118 intersecting PPIs (9.16% positive prevalence) and 972 unlabeled genes.
 
 | Dataset Artifact | Source | Scope | Total Records | Unique ND Genes |
 | :--- | :--- | :--- | :---: | :---: |
@@ -70,13 +72,13 @@ During our provenance audit, we resolved numerical discrepancies between earlier
 
 ### 2.2 Positive-Unlabeled Task Definition
 
-The prediction task is defined strictly as predicting recorded database interaction presence (`is_viral_target = 1`, n = 98) within the 1,070-gene Open Targets neurodegeneration universe. The remaining 972 genes (`is_viral_target = 0`) form an unlabeled background set whose lack of an IntAct record reflects incomplete experimental testing rather than confirmed biological non-interaction. Framing the problem as positive-unlabeled (PU) candidate ranking [34] explains why threshold-free ranking metrics (ROC-AUC and PR-AUC [37]) are more informative than hard binary classification at a 0.50 cutoff.
+The prediction task is defined strictly as predicting recorded database interaction presence (`is_viral_target = 1`, n = 98) within the 1,070-gene Open Targets neurodegeneration universe. The remaining 972 genes (`is_viral_target = 0`) form an unlabeled background set whose lack of an IntAct record reflects incomplete experimental testing rather than confirmed biological non-interaction. Framing the problem as positive-unlabeled (PU) candidate ranking (Elkan & Noto, 2008) explains why threshold-free ranking metrics (ROC-AUC and PR-AUC (Saito & Rehmsmeier, 2015)) are more informative than hard binary classification at a 0.50 cutoff.
 
 ### 2.3 Human Interactome Construction and Topological Metrics
 
-High-confidence human-human protein interactions among all 1,070 neurodegeneration genes were retrieved from STRING API v12 [31] using a combined confidence threshold >= 0.700. After removing self-loops and deduplicating symmetric undirected pairs from 1,593 raw rows, the resulting undirected graph G = (V, E) comprised 1,070 nodes (700 connected, 370 isolated within the 1,070-gene subgraph) and 1,587 edges. Because `string_nd_network.csv` contains strictly human-human edges, static graph topology carries zero viral label information.
+High-confidence human-human protein interactions among all 1,070 neurodegeneration genes were retrieved from STRING API v12 (Szklarczyk et al., 2023) using a combined confidence threshold >= 0.700. After removing self-loops and deduplicating symmetric undirected pairs from 1,593 raw rows, the resulting undirected graph G = (V, E) comprised 1,070 nodes (700 connected, 370 isolated within the 1,070-gene subgraph) and 1,587 edges. Because `string_nd_network.csv` contains strictly human-human edges, static graph topology carries zero viral label information.
 
-Using NetworkX, we computed six node-level topological descriptors for every gene: PPI degree (`ppi_degree`), betweenness centrality (`betweenness`), closeness centrality (`closeness`), clustering coefficient (`clustering`), PageRank (`pagerank`, damping factor 0.85), and k-core number (`kcore`). Distributions of these six network metrics plus the two Open Targets metrics (`n_diseases` and `overall_score`) were compared between recorded viral targets (n1 = 98) and unlabeled genes (n2 = 972) using two-sided Mann-Whitney U tests. Non-parametric effect sizes were measured via rank-biserial correlation, `r = 1 - (2 * U) / (n1 * n2)`, and multiple testing across all eight metrics was controlled with the Benjamini-Hochberg FDR procedure (`fdr_bh`) [33].
+Using NetworkX, we computed six node-level topological descriptors for every gene: PPI degree (`ppi_degree`), betweenness centrality (`betweenness`), closeness centrality (`closeness`), clustering coefficient (`clustering`), PageRank (`pagerank`, damping factor 0.85), and k-core number (`kcore`). Distributions of these six network metrics plus the two Open Targets metrics (`n_diseases` and `overall_score`) were compared between recorded viral targets (n1 = 98) and unlabeled genes (n2 = 972) using two-sided Mann-Whitney U tests. Non-parametric effect sizes were measured via rank-biserial correlation, `r = 1 - (2 * U) / (n1 * n2)`, and multiple testing across all eight metrics was controlled with the Benjamini-Hochberg FDR procedure (`fdr_bh`) (Benjamini & Hochberg, 1995).
 
 ### 2.4 Degree-Matched Null Modeling and Virus Sensitivity
 
@@ -86,17 +88,17 @@ To quantify virus-composition sensitivity, we removed all 1,014 SARS-CoV-2 recor
 
 ### 2.5 Sequence Feature Engineering and Strictly Out-of-Fold RWR
 
-Reviewed human primary amino acid sequences (`reviewed:true`, `taxid:9606`) were retrieved from UniProtKB [32], covering 1,066 of the 1,070 neurodegeneration genes (99.63%; the 4 unmatched genes were imputed with zero vectors). For each protein, we computed 24 physicochemical descriptors: the 20 standard amino acid frequencies (`AA_A` through `AA_Y`), log sequence length (`log(1 + L)`), Kyte-Doolittle grand average of hydropathy (`gravy`), aromaticity (`F + W + Y` fraction), and neutral-pH net charge (`(K + R + H) - (D + E)`). Univariate differences across all 24 sequence descriptors between viral targets and unlabeled genes were tested with two-sided Mann-Whitney U tests and Benjamini-Hochberg FDR correction.
+Reviewed human primary amino acid sequences (`reviewed:true`, `taxid:9606`) were retrieved from UniProtKB (UniProt Consortium, 2023), covering 1,066 of the 1,070 neurodegeneration genes (99.63%; the 4 unmatched genes were imputed with zero vectors). For each protein, we computed 24 physicochemical descriptors: the 20 standard amino acid frequencies (`AA_A` through `AA_Y`), log sequence length (`log(1 + L)`), Kyte-Doolittle grand average of hydropathy (`gravy`), aromaticity (`F + W + Y` fraction), and neutral-pH net charge (`(K + R + H) - (D + E)`). Univariate differences across all 24 sequence descriptors between viral targets and unlabeled genes were tested with two-sided Mann-Whitney U tests and Benjamini-Hochberg FDR correction.
 
 To prevent graph label leakage, `RWR_Proximity` was computed strictly inside each cross-validation training fold. Let W be the column-normalized transition matrix of the 1,070-node STRING graph (`W_ij = A_ij / deg(j)` for `deg(j) > 0`, and 0 otherwise). Inside fold k with training indices `tr_idx` and test indices `te_idx`, a binary seed mask `s` assigned `s[v] = 1` only when `v in tr_idx` and `y[v] = 1`, explicitly zeroing `s[te_idx] = 0`. Normalizing `p_0 = s / sum(s)` and iterating `p_{t+1} = (1 - c) W p_t + c p_0` with restart probability `c = 0.30` until L1 change `< 1e-6` (maximum 50 iterations) yielded leakage-free `RWR_Proximity` scores. Feature scaling (`StandardScaler`) was likewise fit exclusively on each training fold.
 
 ### 2.6 Model Benchmarking, Permutation Importance, and Homology-Clustered CV
 
-Eight models were benchmarked across 5x5 repeated stratified cross-validation (`RepeatedStratifiedKFold`, 5 splits, 5 repeats, seed 42; 25 total folds): two single-modality Random Forest [35] baselines (`RF_Network_Only` using the 9 network and disease predictors, and `RF_Sequence_Only` using the 24 UniProt descriptors) and six full-feature models using all 33 predictors (`LogisticRegression_Full`, `RandomForest_Full`, `ExtraTrees_Full`, `XGBoost_Full`, `SVM_RBF_Full`, and `NeuroViro_Fusion_2`). `NeuroViro_Fusion_2` combined `RandomForest_Full`, `ExtraTrees_Full`, and `LogisticRegression_Full` via soft probability averaging.
+Eight models were benchmarked across 5x5 repeated stratified cross-validation (`RepeatedStratifiedKFold`, 5 splits, 5 repeats, seed 42; 25 total folds): two single-modality Random Forest (Breiman, 2001) baselines (`RF_Network_Only` using the 9 network and disease predictors, and `RF_Sequence_Only` using the 24 UniProt descriptors) and six full-feature models using all 33 predictors (`LogisticRegression_Full`, `RandomForest_Full`, `ExtraTrees_Full`, `XGBoost_Full`, `SVM_RBF_Full`, and `NeuroViro_Fusion_2`). `NeuroViro_Fusion_2` combined `RandomForest_Full`, `ExtraTrees_Full`, and `LogisticRegression_Full` via soft probability averaging.
 
-To account for shared training data across repeated folds, we report 5-repeat 95% confidence intervals (`mean +/- t_{0.975,4} * SD_repeats / sqrt(5)`) alongside fold-level SDs, threshold-dependent Precision, Recall, Balanced Accuracy, F1-score, and Matthews Correlation Coefficient (MCC) at cutoff 0.50, Brier scores, and 8-bin calibration curves. Pairwise model differences across the 25 folds were evaluated using the Nadeau-Bengio variance-corrected paired t-test [36] (`Var_corr = (1/25 + n_te/n_tr) * s_d^2`, `n_te/n_tr = 0.25`). Feature contributions in `RandomForest_Full` were quantified using out-of-fold permutation importance (`scoring = "roc_auc"`, 10 permutations per fold across all 25 folds).
+To account for shared training data across repeated folds, we report 5-repeat 95% confidence intervals (`mean +/- t_{0.975,4} * SD_repeats / sqrt(5)`) alongside fold-level SDs, threshold-dependent Precision, Recall, Balanced Accuracy, F1-score, and Matthews Correlation Coefficient (MCC) at cutoff 0.50, Brier scores, and 8-bin calibration curves. Pairwise model differences across the 25 folds were evaluated using the Nadeau-Bengio variance-corrected paired t-test (Nadeau & Bengio, 2003) (`Var_corr = (1/25 + n_te/n_tr) * s_d^2`, `n_te/n_tr = 0.25`). Feature contributions in `RandomForest_Full` were quantified using out-of-fold permutation importance (`scoring = "roc_auc"`, 10 permutations per fold across all 25 folds).
 
-Finally, to test whether sequence paralogs across random folds inflated performance [38], we constructed 3-mer amino acid frequency vectors for all 1,066 sequenced proteins, computed pairwise cosine similarities, and clustered proteins into homology groups at two similarity thresholds (cosine >= 0.80 and cosine >= 0.70) via connected components. We then re-evaluated `RF_Network_Only`, `RF_Sequence_Only`, `RandomForest_Full`, and `NeuroViro_Fusion_2` using 5-fold `StratifiedGroupKFold` so that homologous clusters never spanned training and test folds.
+Finally, to test whether sequence paralogs across random folds inflated performance (Park & Marcotte, 2012), we constructed 3-mer amino acid frequency vectors for all 1,066 sequenced proteins, computed pairwise cosine similarities, and clustered proteins into homology groups at two similarity thresholds (cosine >= 0.80 and cosine >= 0.70) via connected components. We then re-evaluated `RF_Network_Only`, `RF_Sequence_Only`, `RandomForest_Full`, and `NeuroViro_Fusion_2` using 5-fold `StratifiedGroupKFold` so that homologous clusters never spanned training and test folds.
 
 ### 2.7 External Held-Out Virus Validation (HIV-1)
 
@@ -130,7 +132,7 @@ Across the 1,218 curated human-virus PPIs in EBI IntAct (Table 3, Figure 2B), SA
 | Zika | 1 | 1 | 1 | 1 |
 
 ![Multi-Disease and Virus Distribution](figures/fig2_disease_virus_landscape.png)
-*Figure 2. (A) Distribution of 1,070 Open Targets genes and 98 EBI IntAct viral targets across AD, PD, and ALS intersections. (B) Log-scale comparison of total IntAct PPIs and intersecting neurodegeneration genes across the four viruses.*
+**Fig. 2** (A) Distribution of 1,070 Open Targets genes and 98 EBI IntAct viral targets across AD, PD, and ALS intersections. (B) Log-scale comparison of total IntAct PPIs and intersecting neurodegeneration genes across the four viruses
 
 ### 3.2 Network Centrality Comparisons and Benjamini-Hochberg FDR Correction
 
@@ -170,7 +172,7 @@ Removing all 1,014 SARS-CoV-2 records reduced the positive neurodegeneration set
 | Open Targets Overall Score | 0.419 | 0.352 | 0.182 |
 
 ![Null Models and Effect Sizes](figures/fig3_null_models_and_fdr.png)
-*Figure 3. (A-B) 1,000-iteration 5-bin degree-matched null distributions for betweenness and PageRank centrality. (C) Rank-biserial effect sizes across network and disease features (none passing BH-FDR < 0.05).*
+**Fig. 3** (A-B) 1,000-iteration 5-bin degree-matched null distributions for betweenness and PageRank centrality. (C) Rank-biserial effect sizes across network and disease features (none passing BH-FDR < 0.05)
 
 ### 3.4 Cross-Validated Predictive Performance and Calibration
 
@@ -198,7 +200,7 @@ Out-of-fold Brier scores were lowest for `RandomForest_Full` (0.088) and `NeuroV
 | `NeuroViro_Fusion_2` vs. `RF_Network_Only` | +0.096 | 0.029 | +0.025 | 0.499 |
 
 ![Model Benchmark and Calibration](figures/fig4_benchmark_and_calibration.png)
-*Figure 4. (A) 5x5 repeated stratified CV ROC-AUC with 95% repeat confidence intervals. (B) PR-AUC relative to the 0.092 prevalence baseline. (C) Out-of-fold probability calibration curves.*
+**Fig. 4** (A) 5x5 repeated stratified CV ROC-AUC with 95% repeat confidence intervals. (B) PR-AUC relative to the 0.092 prevalence baseline. (C) Out-of-fold probability calibration curves
 
 ### 3.5 Sequence Feature Contributions and Homology-Clustered Validation
 
@@ -229,7 +231,7 @@ To verify that paralog sharing across random stratified folds did not inflate se
 | 0.70 | 1,059 (9) | `RF_Network_Only` | 0.546 +/- 0.059 | 0.138 +/- 0.030 | 0.096 |
 
 ![Feature Importance and Homology CV](figures/fig5_features_and_homology.png)
-*Figure 5. (A) Top 12 predictors ranked by 5x5 CV permutation importance in RandomForest_Full. (B) -log10(BH-FDR) significance across top UniProt sequence descriptors (red bars pass FDR < 0.05). (C) 5-fold homology-clustered StratifiedGroupKFold ROC-AUC at 3-mer cosine thresholds >= 0.80 and >= 0.70.*
+**Fig. 5** (A) Top 12 predictors ranked by 5x5 CV permutation importance in RandomForest_Full. (B) -log10(BH-FDR) significance across top UniProt sequence descriptors (red bars pass FDR < 0.05). (C) 5-fold homology-clustered StratifiedGroupKFold ROC-AUC at 3-mer cosine thresholds >= 0.80 and >= 0.70
 
 ### 3.6 External Held-Out Virus Validation (HIV-1)
 
@@ -246,7 +248,7 @@ Querying EBI IntAct for HIV-1 (`taxid:11676`) yielded 206 human-mapped PPIs span
 
 To prevent conflating curated viral interactions with model rankings, Table 12 and Figure 6 distinguish six IntAct-recorded genes (`GSK3B`, `RIPK1`, `GRN`, `NDUFB9`, `APP`, `CDK1`) from three top-ranked unlabeled candidates (`COPG1`, `LRRK2`, `FUS`). When held out during cross-validation, all six IntAct-recorded genes received low out-of-fold `RandomForest_Full` scores (0.060 to 0.096; ranks 296 to 662), whereas unlabeled genes sharing sequence composition and local STRING proximity with training-fold positives ranked at the top (`COPG1` score = 0.820, rank 1; `LRRK2` = 0.633, rank 9; `FUS` = 0.581, rank 13).
 
-Across subcellular compartments (Figure 6), `APP` [41], `GSK3B` [39], `CDK1`, `LRRK2` [42], and `FUS` [43] map to neuronal signaling and proteostasis axes; `RIPK1` [40, 44] and `COPG1` map to neuroinflammatory and vesicle-trafficking pathways; `GRN` (IntAct EBV `Q69114`, `BN-LF2B`; STRING degree = 1) [15-18, 50] maps to endolysosomal clearance; and `NDUFB9` (IntAct SARS-CoV-2 `P0DTD3`; STRING degree = 25) maps to mitochondrial Complex I bioenergetics. Neither IntAct curation nor out-of-fold model rank establishes causal viral roles in tauopathy, necroptosis, or disease progression.
+Across subcellular compartments (Figure 6), `APP` (Selkoe & Hardy, 2016), `GSK3B` (Hooper et al., 2008), `CDK1`, `LRRK2` (Alessi & Sammler, 2018), and `FUS` (Vance et al., 2009) map to neuronal signaling and proteostasis axes; `RIPK1` (Yuan et al., 2019; Andrews, 2025) and `COPG1` map to neuroinflammatory and vesicle-trafficking pathways; `GRN` (IntAct EBV `Q69114`, `BN-LF2B`; STRING degree = 1) (Frew et al., 2020; van Swieten & Heutink, 2008; Takahashi & Strittmatter, 2025; Zhou et al., 2017; Wallings et al., 2025) maps to endolysosomal clearance; and `NDUFB9` (IntAct SARS-CoV-2 `P0DTD3`; STRING degree = 25) maps to mitochondrial Complex I bioenergetics. Neither IntAct curation nor out-of-fold model rank establishes causal viral roles in tauopathy, necroptosis, or disease progression.
 
 | Gene | In IntAct | Recorded Viral Partner(s) | Open Targets Disease Scores | STRING Degree | OOF RF Score (Rank) |
 | :--- | :---: | :--- | :--- | :---: | :---: |
@@ -261,7 +263,7 @@ Across subcellular compartments (Figure 6), `APP` [41], `GSK3B` [39], `CDK1`, `L
 | `FUS` | No (Unlabeled) | None recorded | ALS=0.843 | 7 | 0.581 (13) |
 
 ![Cellular Localization and Evidence-Tier Separation](figures/fig6_cellular_evidence_map.png)
-*Figure 6. Subcellular context and evidence-tier separation for six EBI IntAct-recorded genes (solid borders) and three top-ranked unlabeled Open Targets candidates (dashed borders).*
+**Fig. 6** Subcellular context and evidence-tier separation for six EBI IntAct-recorded genes (solid borders) and three top-ranked unlabeled Open Targets candidates (dashed borders)
 
 ---
 
@@ -277,79 +279,143 @@ Under strictly out-of-fold RWR without test-label leakage, `NeuroViro_Fusion_2` 
 
 ### 4.3 Positive-Unlabeled Interpretation and Prior-Art Context
 
-Framing the 972 non-IntAct genes as unlabeled rather than confirmed negatives explains why `COPG1` (0.820), `LRRK2` (0.633), and `FUS` (0.581) rank highly while several IntAct-curated targets (`RIPK1`, `NDUFB9`, `GRN`) receive low out-of-fold scores when held out. High out-of-fold scores nominate unlabeled proteins whose physicochemical profiles and local neighborhoods resemble known IntAct targets, whereas low scores for `GRN` (STRING degree = 1) or `NDUFB9` illustrate that individual viral interactions can fall outside the dominant SARS-CoV-2 training profile. Compared with exploratory network platforms such as CoVex [20], Habibi et al. [21], and classical RWR [22] (Table 13), our contribution is a negative-control-audited benchmark establishing which biological and predictive claims survive strict null, homology, external-virus, and leakage controls.
+Framing the 972 non-IntAct genes as unlabeled rather than confirmed negatives explains why `COPG1` (0.820), `LRRK2` (0.633), and `FUS` (0.581) rank highly while several IntAct-curated targets (`RIPK1`, `NDUFB9`, `GRN`) receive low out-of-fold scores when held out. High out-of-fold scores nominate unlabeled proteins whose physicochemical profiles and local neighborhoods resemble known IntAct targets, whereas low scores for `GRN` (STRING degree = 1) or `NDUFB9` illustrate that individual viral interactions can fall outside the dominant SARS-CoV-2 training profile. Compared with exploratory network platforms such as CoVex (Sadegh et al., 2020), Habibi et al. (2021), and classical RWR (Kohler et al., 2008) (Table 13), our contribution is a negative-control-audited benchmark establishing which biological and predictive claims survive strict null, homology, external-virus, and leakage controls.
 
 | Study | Scope | Methodological Focus | Key Difference in Present Audit |
 | :--- | :--- | :--- | :--- |
-| Sadegh et al. (2020) [20] | SARS-CoV-2 host interactome | CoVex network exploration and drug repurposing | Tests AD/PD/ALS convergence with 1,000x degree-matched nulls |
-| Habibi et al. (2021) [21] | SARS-CoV-2 PPI network | Topological hub ranking for repurposing | Applies BH-FDR correction and non-SARS-CoV-2 sensitivity |
-| Kohler et al. (2008) [22] | Human PPI disease prioritization | RWR diffusion across human interactome | Enforces out-of-fold RWR, homology CV, and HIV-1 external test |
+| Sadegh et al. (2020) (Sadegh et al., 2020) | SARS-CoV-2 host interactome | CoVex network exploration and drug repurposing | Tests AD/PD/ALS convergence with 1,000x degree-matched nulls |
+| Habibi et al. (2021) (Habibi et al., 2021) | SARS-CoV-2 PPI network | Topological hub ranking for repurposing | Applies BH-FDR correction and non-SARS-CoV-2 sensitivity |
+| Kohler et al. (2008) (Kohler et al., 2008) | Human PPI disease prioritization | RWR diffusion across human interactome | Enforces out-of-fold RWR, homology CV, and HIV-1 external test |
 | Present Study | AD, PD, ALS + 4 training + 1 held-out virus | Negative-control-audited PU ranking benchmark | Separates recorded PPIs, OOF predictions, and hypotheses |
 
 ### 4.4 Limitations and Future Validation
 
-Three primary limitations remain. First, cross-disease Open Targets aggregation (`overall_score` and `n_diseases`) and cross-disease STRING edges prevent clean Leave-One-Disease-Out isolation. Second, removing SARS-CoV-2 leaves only 9 overlapping neurodegeneration genes across HSV-1, EBV, and Zika, and our external HIV-1 test recovered only 3 held-out neurodegeneration targets (`BICD2`, `GAK`, `HEATR1`), so multi-database curation across BioGRID, VirHostNet, and HVint will be needed for higher-powered cross-virus evaluation. Third, experimental co-immunoprecipitation and perturbation assays in human iPSC-derived neurons and microglia are required to test whether `COPG1`, `LRRK2`, `FUS`, or IntAct-recorded candidates participate causally in neurodegenerative cascades [13, 17-19].
+Three primary limitations remain. First, cross-disease Open Targets aggregation (`overall_score` and `n_diseases`) and cross-disease STRING edges prevent clean Leave-One-Disease-Out isolation. Second, removing SARS-CoV-2 leaves only 9 overlapping neurodegeneration genes across HSV-1, EBV, and Zika, and our external HIV-1 test recovered only 3 held-out neurodegeneration targets (`BICD2`, `GAK`, `HEATR1`), so multi-database curation across BioGRID, VirHostNet, and HVint will be needed for higher-powered cross-virus evaluation. Third, experimental co-immunoprecipitation and perturbation assays in human iPSC-derived neurons and microglia are required to test whether `COPG1`, `LRRK2`, `FUS`, or IntAct-recorded candidates participate causally in neurodegenerative cascades (Boyd et al., 2022; Takahashi & Strittmatter, 2025; Zhou et al., 2017; Kafkas et al., 2017).
 
 ---
 
-## 5. Declarations
+---
 
-Author Contributions: Parth Sharma designed the pipeline, executed the audit and recomputations, generated all figures, and wrote the manuscript. Vandana supervised the study and reviewed the manuscript.
-Ethics and Consent Statement: Not applicable; this study used only publicly available, non-human-identifiable database records.
-AI-Use Disclosure: Artificial intelligence tools assisted with Python scripting and manuscript formatting; all data, statistical tests, and conclusions were verified by the authors.
-Funding and Conflicts of Interest: No external funding was received. The authors declare no competing interests.
+## Information Sharing Statement
+
+All source datasets, scripts, audit tables, and figure-generation code supporting this study are publicly available without restriction at https://github.com/Parth-Sharma01/NeuroViro-Fusion-Audit. Primary data were obtained from public repositories: Open Targets Platform GraphQL API v4 (https://platform.opentargets.org/), EBI IntAct PSICQUIC (https://www.ebi.ac.uk/intact/), STRING API v12 (https://string-db.org/), and UniProtKB REST API (https://www.uniprot.org/).
+
+## Acknowledgments
+
+The authors acknowledge the public maintainers of Open Targets, EBI IntAct, STRING, and UniProtKB for providing open computational access to curated biological interaction and genetic association datasets.
+
+## Statements and Declarations
+
+Author Contributions: Parth Sharma conceived the audit pipeline, wrote the Python scripts, executed all statistical and cross-validation analyses, generated the figures, and drafted the manuscript. Vandana Guleria supervised the study, reviewed the methodology, and edited the manuscript. All authors read and approved the final manuscript.
+
+Funding: No funds, grants, or other support was received for conducting this study.
+
+Competing Interests: The authors have no relevant financial or non-financial interests to disclose.
+
+Ethics Approval: Not applicable; this study analyzed only publicly available, non-human-identifiable molecular database records.
+
+AI-Use Disclosure: Artificial intelligence tools were used to assist with Python scripting and copy editing; all data, statistical tests, and scientific conclusions were independently verified by the authors.
 
 ---
 
-## 6. References
+## References
 
-1. Katsoulaki, E., Dimopoulos, D., & Hadjipavlou-Litina, D. (2025). Multitarget Compounds Designed for Alzheimer, Parkinson, and Huntington Neurodegeneration Diseases. *Pharmaceuticals*, 18, 831. https://doi.org/10.3390/ph18060831
-2. Ghanem, D. (2018). Clinical Pathogenicis of Alzheimer and Parkinson. *Psychology and Mental Health Care*, 2, 01-01. https://doi.org/10.31579/2637-8892/020
-3. Zempel, H., & Mandelkow, E. (2015). Tau missorting and spastin-induced microtubule disruption in neurodegeneration: Alzheimer Disease and Hereditary Spastic Paraplegia. *Molecular Neurodegeneration*, 10. https://doi.org/10.1186/s13024-015-0064-1
-4. Walter, J., & van Echten-Deckert, G. (2013). Cross-talk of membrane lipids and Alzheimer-related proteins. *Molecular Neurodegeneration*, 8, 34. https://doi.org/10.1186/1750-1326-8-34
-5. Lin, W., Shang, D., & Itzhaki, R. F. (1996). Neurotropic viruses and Alzheimer disease. *Molecular and chemical neuropathology*, 28, 135-141. https://doi.org/10.1007/bf02815215
-6. Wang, J., & Tian, Q. (2012). Molecular Mechanisms Underlie Alzheimer-like Tau Hyperphosphorylation and Neurodegeneration. *Progress in Biochemistry and Biophysics*, 39, 771-777. https://doi.org/10.3724/sp.j.1206.2012.00333
-7. Bartsch, T., Berg, D., Heneka, M., et al. (2023). Parkinson- und Alzheimer-Erkrankung als Systemerkrankungen. *Der Nervenarzt*, 94, 875-884. https://doi.org/10.1007/s00115-023-01542-z
-8. Ramanan, V. K., & Day, G. S. (2023). Anti-amyloid therapies for Alzheimer disease: finally, good news for patients. *Molecular Neurodegeneration*, 18. https://doi.org/10.1186/s13024-023-00637-0
-9. Banks, W. A. (2023). SARS-CoV-2, the blood-brain barrier, and neuroinflammation. *Journal of Affective Disorders Reports*, 12, 100519. https://doi.org/10.1016/j.jadr.2023.100519
-10. Yang, R., Huang, K., Zhang, H., et al. (2026). Correction: SARS-CoV-2 productively infects human brain microvascular endothelial cells. *Journal of Neuroinflammation*, 23. https://doi.org/10.1186/s12974-026-04153-y
-11. De Vlieger, L., Van Wonterghem, E., Van Imschoot, G., et al. (2026). Recurrent mild SARS-CoV-2 infection affects the lung-brain axis in wild type and Alzheimer's mice. *Journal of Neuroinflammation*. https://doi.org/10.1186/s12974-026-04072-y
-12. Su, W., Ju, J., Gu, M., et al. (2026). Correction: SARS-CoV-2 envelope protein triggers depression-like behaviors and dysosmia via TLR2-mediated neuroinflammation in mice. *Journal of Neuroinflammation*, 23. https://doi.org/10.1186/s12974-026-04097-3
-13. Boyd, R. J., Avramopoulos, D., Jantzie, L. L., et al. (2022). Neuroinflammation represents a common theme amongst genetic and environmental risk factors for Alzheimer and Parkinson diseases. *Journal of Neuroinflammation*, 19. https://doi.org/10.1186/s12974-022-02584-x
-14. Proust, A., Queval, C. J., Harvey, R., et al. (2023). Differential effects of SARS-CoV-2 variants on central nervous system cells and blood-brain barrier functions. *Journal of Neuroinflammation*, 20. https://doi.org/10.1186/s12974-023-02861-3
-15. Frew, J., Baradaran-Heravi, A., Balgi, A. D., et al. (2020). Premature termination codon readthrough upregulates progranulin expression and improves lysosomal function in preclinical models of GRN deficiency. *Molecular Neurodegeneration*, 15. https://doi.org/10.1186/s13024-020-00369-5
-16. van Swieten, J. C., & Heutink, P. (2008). Mutations in progranulin (GRN) within the spectrum of clinical and pathological phenotypes of frontotemporal dementia. *The Lancet Neurology*, 7, 965-974. https://doi.org/10.1016/s1474-4422%2808%2970194-7
-17. Takahashi, H., & Strittmatter, S. M. (2025). The role of endolysosomal progranulin and TMEM106B in neurodegenerative diseases. *Molecular Neurodegeneration*, 20. https://doi.org/10.1186/s13024-025-00873-6
-18. Zhou, X., Paushter, D. H., Feng, T., et al. (2017). Lysosomal processing of progranulin. *Molecular Neurodegeneration*, 12. https://doi.org/10.1186/s13024-017-0205-9
-19. Kafkas, S., Dunham, I., & McEntyre, J. (2017). Literature evidence in open targets - a target validation platform. *Journal of Biomedical Semantics*, 8. https://doi.org/10.1186/s13326-017-0131-3
-20. Sadegh, S., Matschinske, J., Blumenthal, D. B., et al. (2020). Exploring the SARS-CoV-2 virus-host-drug interactome for drug repurposing. *Nature Communications*, 11, 3518. https://doi.org/10.1038/s41467-020-17189-2
-21. Habibi, M., Taheri, G., & Aghdam, R. (2021). A SARS-CoV-2 (COVID-19) biological network to find targets for drug repurposing. *Scientific Reports*, 11, 9378. https://doi.org/10.1038/s41598-021-88427-w
-22. Kohler, S., Bauer, S., Horn, D., & Robinson, P. N. (2008). Walking the interactome for prioritization of candidate disease genes. *The American Journal of Human Genetics*, 82, 949-958. https://doi.org/10.1016/j.ajhg.2008.02.013
-23. Gordon, D. E., Jang, G. M., Bouhaddou, M., et al. (2020). A SARS-CoV-2 protein interaction map reveals targets for drug repurposing. *Nature*, 583, 459-468. https://doi.org/10.1038/s41586-020-2286-9
-24. Douaud, G., Lee, S., Alfaro-Almagro, F., et al. (2022). SARS-CoV-2 is associated with changes in brain structure in UK Biobank. *Nature*, 604, 697-707. https://doi.org/10.1038/s41586-022-04569-5
-25. Readhead, B., Haure-Mirande, J. V., Funk, C. C., et al. (2018). Multiscale analysis of independent Alzheimer's cohorts finds disruption of molecular, genetic, and clinical networks by human herpesvirus. *Neuron*, 99, 64-82.e7. https://doi.org/10.1016/j.neuron.2018.05.023
-26. Bjornevik, K., Cortese, M., Healy, B. C., et al. (2022). Longitudinal analysis reveals high prevalence of Epstein-Barr virus associated with multiple sclerosis. *Science*, 375, 296-301. https://doi.org/10.1126/science.abj8222
-27. Tang, H., Hammack, C., Ogden, S. C., et al. (2016). Zika virus infects human cortical neural progenitors and attenuates their growth. *Cell Stem Cell*, 18, 587-590. https://doi.org/10.1016/j.stem.2016.02.016
-28. Barabasi, A. L., Gulbahce, N., & Loscalzo, J. (2011). Network medicine: a network-based approach to human disease. *Nature Reviews Genetics*, 12, 56-68. https://doi.org/10.1038/nrg2918
-29. Ochoa, D., Hercules, A., Carmona, M., et al. (2023). The next-generation Open Targets Platform: reimagined, redesigned, rebuilt. *Nucleic Acids Research*, 51, D1353-D1359. https://doi.org/10.1093/nar/gkac1046
-30. Orchard, S., Ammari, M., Aranda, B., et al. (2014). The MIntAct project: IntAct as a common curation platform for 11 molecular interaction databases. *Nucleic Acids Research*, 42, D358-D363. https://doi.org/10.1093/nar/gkt1115
-31. Szklarczyk, D., Kirsch, R., Koutrouli, M., et al. (2023). The STRING database in 2023: protein-protein association networks and functional enrichment analyses for any sequenced genome of interest. *Nucleic Acids Research*, 51, D638-D646. https://doi.org/10.1093/nar/gkac1000
-32. UniProt Consortium. (2023). UniProt: the Universal Protein Knowledgebase in 2023. *Nucleic Acids Research*, 51, D523-D531. https://doi.org/10.1093/nar/gkac1052
-33. Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B*, 57, 289-300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
-34. Elkan, C., & Noto, K. (2008). Learning classifiers from only positive and unlabeled data. *Proceedings of the 14th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, 213-220. https://doi.org/10.1145/1401890.1401920
-35. Breiman, L. (2001). Random forests. *Machine Learning*, 45, 5-32. https://doi.org/10.1023/A:1010933404324
-36. Nadeau, C., & Bengio, Y. (2003). Inference for the generalization error. *Machine Learning*, 52, 239-281. https://doi.org/10.1023/A:1024068626366
-37. Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. *PLOS ONE*, 10, e0118432. https://doi.org/10.1371/journal.pone.0118432
-38. Park, Y., & Marcotte, E. M. (2012). Flaws in evaluation schemes for pair-input computational predictions. *Nature Methods*, 9, 1134-1136. https://doi.org/10.1038/nmeth.2259
-39. Hooper, C., Killick, R., & Lovestone, S. (2008). The GSK3 hypothesis of Alzheimer's disease. *Journal of Neurochemistry*, 104, 1433-1439. https://doi.org/10.1111/j.1471-4159.2007.05194.x
-40. Yuan, J., Amin, P., & Ofengeim, D. (2019). Necroptosis and RIPK1-mediated neuroinflammation in CNS diseases. *Nature Reviews Neuroscience*, 20, 19-33. https://doi.org/10.1038/s41583-018-0093-1
-41. Selkoe, D. J., & Hardy, J. (2016). The amyloid hypothesis of Alzheimer's disease at 25 years. *EMBO Molecular Medicine*, 8, 595-608. https://doi.org/10.15252/emmm.201606210
-42. Alessi, D. R., & Sammler, E. (2018). LRRK2 kinase in Parkinson's disease. *Science*, 360, 36-37. https://doi.org/10.1126/science.aar5683
-43. Vance, C., Rogelj, B., Hortobagyi, T., et al. (2009). Mutations in FUS, an RNA processing protein, cause familial amyotrophic lateral sclerosis type 6. *Science*, 323, 1208-1211. https://doi.org/10.1126/science.1165942
-44. Andrews, S. (2025). RIPK1-mediated pathways and neurotoxic reactive astrocytes in neurodegeneration: a mini review. *Neurodegenerative Diseases: Current Research*, 4. https://doi.org/10.53043/ndcr-4-002
-45. Peng, W., Wang, J., Chen, L., et al. (2014). Predicting protein functions by using unbalanced bi-random walk algorithm on protein-protein interaction network and functional interrelationship network. *Current Protein & Peptide Science*, 15, 529-539. https://doi.org/10.2174/1389203715666140724085224
-46. Lu, S., Yan, Y., Li, Z., et al. (2017). Determination of genes related to uveitis by utilization of the random walk with restart algorithm on a protein-protein interaction network. *International Journal of Molecular Sciences*, 18, 1045. https://doi.org/10.3390/ijms18051045
-47. Lee, I., & Nam, H. (2018). Identification of drug-target interaction by a random walk with restart method on an interactome network. *BMC Bioinformatics*, 19. https://doi.org/10.1186/s12859-018-2199-x
-48. George, G., Valiya Parambath, S., Lokappa, S. B., et al. (2019). Construction of Parkinson's disease marker-based weighted protein-protein interaction network for prioritization of co-expressed genes. *Gene*, 697, 67-77. https://doi.org/10.1016/j.gene.2019.02.026
-49. Kaushal, P., & Singh, S. (2020). Network-based disease gene prioritization based on protein-protein interaction networks. *Network Modeling Analysis in Health Informatics and Bioinformatics*, 9. https://doi.org/10.1007/s13721-020-00260-9
-50. Wallings, R. L., Gillett, D. A., Staley, H. A., et al. (2025). ASO-mediated knock-down of GPNMB in mutant-GRN and in Grn-deficient peripheral myeloid cells disrupts lysosomal function and immune responses. *Molecular Neurodegeneration*, 20. https://doi.org/10.1186/s13024-025-00829-w
+Alessi, D. R., & Sammler, E. (2018). LRRK2 kinase in Parkinson's disease. *Science*, 360, 36-37. https://doi.org/10.1126/science.aar5683
+
+Andrews, S. (2025). RIPK1-mediated pathways and neurotoxic reactive astrocytes in neurodegeneration: a mini review. *Neurodegenerative Diseases: Current Research*, 4. https://doi.org/10.53043/ndcr-4-002
+
+Banks, W. A. (2023). SARS-CoV-2, the blood-brain barrier, and neuroinflammation. *Journal of Affective Disorders Reports*, 12, 100519. https://doi.org/10.1016/j.jadr.2023.100519
+
+Barabasi, A. L., Gulbahce, N., & Loscalzo, J. (2011). Network medicine: a network-based approach to human disease. *Nature Reviews Genetics*, 12, 56-68. https://doi.org/10.1038/nrg2918
+
+Bartsch, T., Berg, D., Heneka, M., et al. (2023). Parkinson- und Alzheimer-Erkrankung als Systemerkrankungen. *Der Nervenarzt*, 94, 875-884. https://doi.org/10.1007/s00115-023-01542-z
+
+Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B*, 57, 289-300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
+
+Bjornevik, K., Cortese, M., Healy, B. C., et al. (2022). Longitudinal analysis reveals high prevalence of Epstein-Barr virus associated with multiple sclerosis. *Science*, 375, 296-301. https://doi.org/10.1126/science.abj8222
+
+Boyd, R. J., Avramopoulos, D., Jantzie, L. L., et al. (2022). Neuroinflammation represents a common theme amongst genetic and environmental risk factors for Alzheimer and Parkinson diseases. *Journal of Neuroinflammation*, 19. https://doi.org/10.1186/s12974-022-02584-x
+
+Breiman, L. (2001). Random forests. *Machine Learning*, 45, 5-32. https://doi.org/10.1023/A:1010933404324
+
+De Vlieger, L., Van Wonterghem, E., Van Imschoot, G., et al. (2026). Recurrent mild SARS-CoV-2 infection affects the lung-brain axis in wild type and Alzheimer's mice. *Journal of Neuroinflammation*. https://doi.org/10.1186/s12974-026-04072-y
+
+Douaud, G., Lee, S., Alfaro-Almagro, F., et al. (2022). SARS-CoV-2 is associated with changes in brain structure in UK Biobank. *Nature*, 604, 697-707. https://doi.org/10.1038/s41586-022-04569-5
+
+Elkan, C., & Noto, K. (2008). Learning classifiers from only positive and unlabeled data. *Proceedings of the 14th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, 213-220. https://doi.org/10.1145/1401890.1401920
+
+Frew, J., Baradaran-Heravi, A., Balgi, A. D., et al. (2020). Premature termination codon readthrough upregulates progranulin expression and improves lysosomal function in preclinical models of GRN deficiency. *Molecular Neurodegeneration*, 15. https://doi.org/10.1186/s13024-020-00369-5
+
+George, G., Valiya Parambath, S., Lokappa, S. B., et al. (2019). Construction of Parkinson's disease marker-based weighted protein-protein interaction network for prioritization of co-expressed genes. *Gene*, 697, 67-77. https://doi.org/10.1016/j.gene.2019.02.026
+
+Ghanem, D. (2018). Clinical Pathogenicis of Alzheimer and Parkinson. *Psychology and Mental Health Care*, 2, 01-01. https://doi.org/10.31579/2637-8892/020
+
+Gordon, D. E., Jang, G. M., Bouhaddou, M., et al. (2020). A SARS-CoV-2 protein interaction map reveals targets for drug repurposing. *Nature*, 583, 459-468. https://doi.org/10.1038/s41586-020-2286-9
+
+Habibi, M., Taheri, G., & Aghdam, R. (2021). A SARS-CoV-2 (COVID-19) biological network to find targets for drug repurposing. *Scientific Reports*, 11, 9378. https://doi.org/10.1038/s41598-021-88427-w
+
+Hooper, C., Killick, R., & Lovestone, S. (2008). The GSK3 hypothesis of Alzheimer's disease. *Journal of Neurochemistry*, 104, 1433-1439. https://doi.org/10.1111/j.1471-4159.2007.05194.x
+
+Kafkas, S., Dunham, I., & McEntyre, J. (2017). Literature evidence in open targets - a target validation platform. *Journal of Biomedical Semantics*, 8. https://doi.org/10.1186/s13326-017-0131-3
+
+Katsoulaki, E., Dimopoulos, D., & Hadjipavlou-Litina, D. (2025). Multitarget Compounds Designed for Alzheimer, Parkinson, and Huntington Neurodegeneration Diseases. *Pharmaceuticals*, 18, 831. https://doi.org/10.3390/ph18060831
+
+Kaushal, P., & Singh, S. (2020). Network-based disease gene prioritization based on protein-protein interaction networks. *Network Modeling Analysis in Health Informatics and Bioinformatics*, 9. https://doi.org/10.1007/s13721-020-00260-9
+
+Kohler, S., Bauer, S., Horn, D., & Robinson, P. N. (2008). Walking the interactome for prioritization of candidate disease genes. *The American Journal of Human Genetics*, 82, 949-958. https://doi.org/10.1016/j.ajhg.2008.02.013
+
+Lee, I., & Nam, H. (2018). Identification of drug-target interaction by a random walk with restart method on an interactome network. *BMC Bioinformatics*, 19. https://doi.org/10.1186/s12859-018-2199-x
+
+Lin, W., Shang, D., & Itzhaki, R. F. (1996). Neurotropic viruses and Alzheimer disease. *Molecular and Chemical Neuropathology*, 28, 135-141. https://doi.org/10.1007/bf02815215
+
+Lu, S., Yan, Y., Li, Z., et al. (2017). Determination of genes related to uveitis by utilization of the random walk with restart algorithm on a protein-protein interaction network. *International Journal of Molecular Sciences*, 18, 1045. https://doi.org/10.3390/ijms18051045
+
+Nadeau, C., & Bengio, Y. (2003). Inference for the generalization error. *Machine Learning*, 52, 239-281. https://doi.org/10.1023/A:1024068626366
+
+Ochoa, D., Hercules, A., Carmona, M., et al. (2023). The next-generation Open Targets Platform: reimagined, redesigned, rebuilt. *Nucleic Acids Research*, 51, D1353-D1359. https://doi.org/10.1093/nar/gkac1046
+
+Orchard, S., Ammari, M., Aranda, B., et al. (2014). The MIntAct project: IntAct as a common curation platform for 11 molecular interaction databases. *Nucleic Acids Research*, 42, D358-D363. https://doi.org/10.1093/nar/gkt1115
+
+Park, Y., & Marcotte, E. M. (2012). Flaws in evaluation schemes for pair-input computational predictions. *Nature Methods*, 9, 1134-1136. https://doi.org/10.1038/nmeth.2259
+
+Peng, W., Wang, J., Chen, L., et al. (2014). Predicting protein functions by using unbalanced bi-random walk algorithm on protein-protein interaction network and functional interrelationship network. *Current Protein & Peptide Science*, 15, 529-539. https://doi.org/10.2174/1389203715666140724085224
+
+Proust, A., Queval, C. J., Harvey, R., et al. (2023). Differential effects of SARS-CoV-2 variants on central nervous system cells and blood-brain barrier functions. *Journal of Neuroinflammation*, 20. https://doi.org/10.1186/s12974-023-02861-3
+
+Ramanan, V. K., & Day, G. S. (2023). Anti-amyloid therapies for Alzheimer disease: finally, good news for patients. *Molecular Neurodegeneration*, 18. https://doi.org/10.1186/s13024-023-00637-0
+
+Readhead, B., Haure-Mirande, J. V., Funk, C. C., et al. (2018). Multiscale analysis of independent Alzheimer's cohorts finds disruption of molecular, genetic, and clinical networks by human herpesvirus. *Neuron*, 99, 64-82.e7. https://doi.org/10.1016/j.neuron.2018.05.023
+
+Sadegh, S., Matschinske, J., Blumenthal, D. B., et al. (2020). Exploring the SARS-CoV-2 virus-host-drug interactome for drug repurposing. *Nature Communications*, 11, 3518. https://doi.org/10.1038/s41467-020-17189-2
+
+Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. *PLOS ONE*, 10, e0118432. https://doi.org/10.1371/journal.pone.0118432
+
+Selkoe, D. J., & Hardy, J. (2016). The amyloid hypothesis of Alzheimer's disease at 25 years. *EMBO Molecular Medicine*, 8, 595-608. https://doi.org/10.15252/emmm.201606210
+
+Su, W., Ju, J., Gu, M., et al. (2026). Correction: SARS-CoV-2 envelope protein triggers depression-like behaviors and dysosmia via TLR2-mediated neuroinflammation in mice. *Journal of Neuroinflammation*, 23. https://doi.org/10.1186/s12974-026-04097-3
+
+Szklarczyk, D., Kirsch, R., Koutrouli, M., et al. (2023). The STRING database in 2023: protein-protein association networks and functional enrichment analyses for any sequenced genome of interest. *Nucleic Acids Research*, 51, D638-D646. https://doi.org/10.1093/nar/gkac1000
+
+Takahashi, H., & Strittmatter, S. M. (2025). The role of endolysosomal progranulin and TMEM106B in neurodegenerative diseases. *Molecular Neurodegeneration*, 20. https://doi.org/10.1186/s13024-025-00873-6
+
+Tang, H., Hammack, C., Ogden, S. C., et al. (2016). Zika virus infects human cortical neural progenitors and attenuates their growth. *Cell Stem Cell*, 18, 587-590. https://doi.org/10.1016/j.stem.2016.02.016
+
+UniProt Consortium. (2023). UniProt: the Universal Protein Knowledgebase in 2023. *Nucleic Acids Research*, 51, D523-D531. https://doi.org/10.1093/nar/gkac1052
+
+van Swieten, J. C., & Heutink, P. (2008). Mutations in progranulin (GRN) within the spectrum of clinical and pathological phenotypes of frontotemporal dementia. *The Lancet Neurology*, 7, 965-974. https://doi.org/10.1016/s1474-4422%2808%2970194-7
+
+Vance, C., Rogelj, B., Hortobagyi, T., et al. (2009). Mutations in FUS, an RNA processing protein, cause familial amyotrophic lateral sclerosis type 6. *Science*, 323, 1208-1211. https://doi.org/10.1126/science.1165942
+
+Wallings, R. L., Gillett, D. A., Staley, H. A., et al. (2025). ASO-mediated knock-down of GPNMB in mutant-GRN and in Grn-deficient peripheral myeloid cells disrupts lysosomal function and immune responses. *Molecular Neurodegeneration*, 20. https://doi.org/10.1186/s13024-025-00829-w
+
+Walter, J., & van Echten-Deckert, G. (2013). Cross-talk of membrane lipids and Alzheimer-related proteins. *Molecular Neurodegeneration*, 8, 34. https://doi.org/10.1186/1750-1326-8-34
+
+Wang, J., & Tian, Q. (2012). Molecular Mechanisms Underlie Alzheimer-like Tau Hyperphosphorylation and Neurodegeneration. *Progress in Biochemistry and Biophysics*, 39, 771-777. https://doi.org/10.3724/sp.j.1206.2012.00333
+
+Yang, R., Huang, K., Zhang, H., et al. (2026). Correction: SARS-CoV-2 productively infects human brain microvascular endothelial cells. *Journal of Neuroinflammation*, 23. https://doi.org/10.1186/s12974-026-04153-y
+
+Yuan, J., Amin, P., & Ofengeim, D. (2019). Necroptosis and RIPK1-mediated neuroinflammation in CNS diseases. *Nature Reviews Neuroscience*, 20, 19-33. https://doi.org/10.1038/s41583-018-0093-1
+
+Zempel, H., & Mandelkow, E. (2015). Tau missorting and spastin-induced microtubule disruption in neurodegeneration: Alzheimer Disease and Hereditary Spastic Paraplegia. *Molecular Neurodegeneration*, 10. https://doi.org/10.1186/s13024-015-0064-1
+
+Zhou, X., Paushter, D. H., Feng, T., et al. (2017). Lysosomal processing of progranulin. *Molecular Neurodegeneration*, 12. https://doi.org/10.1186/s13024-017-0205-9

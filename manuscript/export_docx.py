@@ -1,14 +1,89 @@
 import os
 import re
+import docx
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import qn, nsdecls
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 BLACK = RGBColor(0, 0, 0)
 
-def set_black_runs(paragraph):
-    for r in paragraph.runs:
-        r.font.color.rgb = BLACK
+def add_hyperlink(paragraph, url, text):
+    part = paragraph.part
+    r_id = part.relate_to(url, docx.opc.constants.RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
+    hyperlink = OxmlElement("w:hyperlink")
+    hyperlink.set(qn("r:id"), r_id)
+
+    new_run = OxmlElement("w:r")
+    rPr = OxmlElement("w:rPr")
+    color = OxmlElement("w:color")
+    color.set(qn("w:val"), "000000")
+    u = OxmlElement("w:u")
+    u.set(qn("w:val"), "single")
+    rFonts = OxmlElement("w:rFonts")
+    rFonts.set(qn("w:ascii"), "Times New Roman")
+    rFonts.set(qn("w:hAnsi"), "Times New Roman")
+    rPr.append(rFonts)
+    rPr.append(color)
+    rPr.append(u)
+    new_run.append(rPr)
+
+    t = OxmlElement("w:t")
+    t.text = text
+    new_run.append(t)
+    hyperlink.append(new_run)
+    paragraph._p.append(hyperlink)
+
+def add_formatted_runs(paragraph, text):
+    # Split by URLs first, then handle **bold** and *italic*
+    url_pattern = re.compile(r"(https?://[^\s\)\],]+)")
+    tokens = url_pattern.split(text)
+    for tok in tokens:
+        if not tok:
+            continue
+        if url_pattern.fullmatch(tok):
+            clean_url = tok.rstrip(".")
+            add_hyperlink(paragraph, clean_url, clean_url)
+            if tok.endswith("."):
+                r = paragraph.add_run(".")
+                r.font.color.rgb = BLACK
+                r.font.name = "Times New Roman"
+        else:
+            # Handle **bold** and *italic*
+            parts = re.split(r"(\*\*.*?\*\*|\*[^\*]+\*)", tok)
+            for p in parts:
+                if not p:
+                    continue
+                if p.startswith("**") and p.endswith("**"):
+                    r = paragraph.add_run(p[2:-2])
+                    r.bold = True
+                    r.font.color.rgb = BLACK
+                    r.font.name = "Times New Roman"
+                elif p.startswith("*") and p.endswith("*"):
+                    r = paragraph.add_run(p[1:-1])
+                    r.italic = True
+                    r.font.color.rgb = BLACK
+                    r.font.name = "Times New Roman"
+                else:
+                    r = paragraph.add_run(p.replace("`", ""))
+                    r.font.color.rgb = BLACK
+                    r.font.name = "Times New Roman"
+
+def add_page_number_footer(section):
+    footer = section.footer
+    p = footer.paragraphs[0]
+    p.alignment = docx.enum.text.WD_ALIGN_PARAGRAPH.RIGHT
+    fldSimple = OxmlElement("w:fldSimple")
+    fldSimple.set(qn("w:instr"), "PAGE")
+    r = OxmlElement("w:r")
+    rPr = OxmlElement("w:rPr")
+    color = OxmlElement("w:color")
+    color.set(qn("w:val"), "000000")
+    rPr.append(color)
+    r.append(rPr)
+    fldSimple.append(r)
+    p._p.append(fldSimple)
 
 def main():
     md_path = os.path.join(BASE_DIR, "manuscript_final.md")
@@ -26,6 +101,9 @@ def main():
     doc.styles["Normal"].font.size = Pt(12)
     doc.styles["Normal"].paragraph_format.line_spacing = 1.5
 
+    for sec in doc.sections:
+        add_page_number_footer(sec)
+
     i = 0
     while i < len(lines):
         line = lines[i].strip()
@@ -35,13 +113,19 @@ def main():
 
         if line.startswith("# "):
             p = doc.add_heading(line[2:], level=0)
-            set_black_runs(p)
+            for r in p.runs:
+                r.font.color.rgb = BLACK
+                r.font.name = "Times New Roman"
         elif line.startswith("## "):
             p = doc.add_heading(line[3:], level=1)
-            set_black_runs(p)
+            for r in p.runs:
+                r.font.color.rgb = BLACK
+                r.font.name = "Times New Roman"
         elif line.startswith("### "):
             p = doc.add_heading(line[4:], level=2)
-            set_black_runs(p)
+            for r in p.runs:
+                r.font.color.rgb = BLACK
+                r.font.name = "Times New Roman"
         elif line.startswith("!["):
             m = re.match(r"!\[(.*?)\]\((.*?)\)", line)
             if m:
@@ -65,25 +149,20 @@ def main():
                         cell = table.cell(r_idx, c_idx)
                         cell.text = val
                         for p in cell.paragraphs:
-                            set_black_runs(p)
+                            for r in p.runs:
+                                r.font.color.rgb = BLACK
+                                r.font.name = "Times New Roman"
             continue
+        elif line.startswith("- "):
+            p = doc.add_paragraph(style="List Bullet")
+            add_formatted_runs(p, line[2:])
         else:
-            clean = line.replace("**", "").replace("`", "")
-            if line.startswith("- "):
-                p = doc.add_paragraph(clean[2:], style="List Bullet")
-                set_black_runs(p)
-            elif line.startswith("*") and line.endswith("*") and not line.startswith("**"):
-                p = doc.add_paragraph()
-                run = p.add_run(clean.strip("*"))
-                run.italic = True
-                run.font.color.rgb = BLACK
-            else:
-                p = doc.add_paragraph(clean)
-                set_black_runs(p)
+            p = doc.add_paragraph()
+            add_formatted_runs(p, line)
         i += 1
 
     doc.save(docx_path)
-    print(f"Saved black-ink {docx_path}")
+    print(f"Saved Neuroinformatics black-ink hyperlinked {docx_path}")
 
 if __name__ == "__main__":
     main()
